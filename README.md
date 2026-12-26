@@ -16,7 +16,11 @@ Reads a Google Sheet, finds customers who have paid but have no invoice sent, an
 
 ## Deploy on Vercel
 
-Import this repository in Vercel and press **Deploy**. `vercel.json` holds the settings.
+1. Import this repository in Vercel. `vercel.json` holds the settings.
+2. Add an environment variable named `SITE_PASSWORD`, then deploy. The site stays locked until it is set.
+3. To change the password, edit `SITE_PASSWORD` in Vercel and redeploy.
+
+The password page (`middleware.js`) runs only on Vercel, not on localhost.
 
 ## Change it
 
