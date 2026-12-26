@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Madras Hour invoices</title>
+<style>
+/*FONTS*/
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+:root{--navy:#001a3a;--blue:#003366;--line:#cfd6df;--red:#b3261e}
+body{margin:0;font:16px/1.5 Montserrat,sans-serif;color:var(--navy);background:#fff}
+header{background:var(--navy);color:#fff}
+.in{max-width:1080px;margin:auto;padding:28px 20px}
+header .in{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+header img{width:112px;display:block}
+h1{font-size:34px;line-height:1.1;margin:0 0 14px}h2{font-size:22px;margin:0}
+#form{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}#form input{color:var(--navy);border-color:#fff}#form button{background:#fff;color:var(--navy);border-color:#fff}#read{margin:4px 0 0;font-size:14px}
+#msg{margin:0;padding:12px 16px;border-left:0;background:#fdeceb;color:var(--red);font-weight:700;border-radius:6px}
+label{display:block;font-size:14px}
+input,select{display:block;width:100%;font:16px Montserrat,sans-serif;color:inherit;background:#fff;border:1px solid #8492a3;border-radius:6px;padding:9px 10px;margin-top:4px;min-height:44px}
+:focus-visible{outline:3px solid #4b8fdc;outline-offset:2px}
+.set,#columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:18px 0}
+details{margin:16px 0}summary{cursor:pointer;font-weight:700;padding:8px 0}
+ul{list-style:none;margin:0;padding:0}
+#list li{border-top:1px solid var(--line);padding:16px 0}
+.top{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin-bottom:8px}
+.tick{display:flex;align-items:center;gap:10px;font-size:18px;min-height:44px}.tick input{width:22px;min-height:22px;height:22px;margin:0;accent-color:var(--blue)}
+.note{margin:0;flex:1 1 200px;color:var(--red);font-size:14px}
+dl{display:grid;grid-template-columns:3fr 2fr 6fr;gap:12px;margin:0 0 12px}dt{font-size:14px}dd{margin:0;font-weight:700;white-space:pre-line;overflow-wrap:anywhere}.fields{display:grid;grid-template-columns:3fr 1fr 1.5fr 2fr;gap:12px}.off .fields,.off dl{opacity:.55}.set{align-items:end}
+button,a.main,a.second{font:700 16px Montserrat,sans-serif;border:1px solid var(--blue);border-radius:6px;padding:12px 22px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-block}
+button,a.main{background:var(--blue);color:#fff}button.plain,a.second{background:#fff;color:var(--blue)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.go{border-top:1px solid var(--line);padding-top:18px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}.go p{margin:0;color:var(--red);font-size:14px;flex:1 1 260px}
+#result{background:#e6eef7;border-radius:8px;padding:22px;margin-top:22px}#downloads{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}#each a{color:var(--blue);display:inline-block;padding:8px 0;overflow-wrap:anywhere}
+#skipped li{padding:5px 0}
+dialog{width:min(860px,96vw);height:94vh;padding:12px;border:0;border-radius:8px}dialog[open]{display:flex;flex-direction:column;gap:10px}dialog::backdrop{background:#001a3acc}iframe{flex:1;border:0;width:100%}#closeView{align-self:flex-end}
+@media(max-width:860px){.fields{grid-template-columns:1fr 1fr}.f-item,.f-method{grid-column:1/-1}dl{grid-template-columns:1fr}}
+@media(max-width:520px){#form{grid-template-columns:1fr}header .in{grid-template-columns:1fr}header img{width:80px}h1{font-size:28px}}
+</style></head><body>
+<header><div class="in"><img alt="Madras Hour Watches" src="/*LOGO*/"><div><h1>Invoice generator</h1>
+<form id="form"><label>Google Sheet link<input id="link" type="url" placeholder="https://docs.google.com/spreadsheets/d/…" autocomplete="off"></label><button id="check">Check sheet</button></form></div></div></header>
+<main class="in"><p id="msg" role="alert" hidden></p>
+<div id="work" hidden>
+<details id="mapping"><summary>Columns read from your sheet</summary><label>Sheet<select id="sheet"></select></label><div id="columns"></div></details>
+<div id="ready"><h2 id="counts"></h2><p id="read"></p>
+<div class="set"><label>Next invoice number<input id="next" type="number" min="1" step="1"></label><label>Invoice date<input id="date" type="date"></label><label class="tick"><input id="phone" type="checkbox" checked>Print mobile number</label></div>
+<ul id="list"></ul><p id="none" hidden>Nobody is waiting for an invoice.</p>
+<div class="go"><button type="button" id="make"></button><p id="again"></p></div>
+<section id="result" hidden><h2 id="doneTitle"></h2><div id="downloads"></div><ul id="each"></ul><p>After sending these, mark them as sent in the Google Sheet. The next check counts from there.</p></section>
+<details><summary>Not included (<span id="skippedCount"></span>)</summary><ul id="skipped"></ul></details>
+</div></div></main>
+<dialog id="viewer"><button type="button" id="closeView" class="plain">Close</button><iframe id="frame" title="Invoice preview"></iframe></dialog>
+/*SCRIPTS*/
+</body></html>
